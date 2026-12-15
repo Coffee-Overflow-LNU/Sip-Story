@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.idea/
+.vscode/
+*.png.tmp
+docs/10-deployment/sip-story_aws.png.bak
