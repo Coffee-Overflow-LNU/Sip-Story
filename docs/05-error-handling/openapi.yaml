@@ -144,13 +144,12 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/AuthTokens' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '409':
-          description: Refresh-токен уже використано — сесію відкликано
+        '401':
+          description: Refresh-токен прострочений або вже використаний (TOKEN_EXPIRED, REFRESH_TOKEN_REUSED). Повторне використання відкликає всю сесію
           content:
             application/problem+json:
               schema: { $ref: '#/components/schemas/Problem' }
-              example: { title: Токен уже використано, status: 409, code: REFRESH_TOKEN_REUSED }
+              example: { title: Токен уже використано, status: 401, code: REFRESH_TOKEN_REUSED }
         '429': { $ref: '#/components/responses/TooManyRequests' }
 
   /books:

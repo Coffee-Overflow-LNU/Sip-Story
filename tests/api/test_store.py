@@ -161,7 +161,7 @@ def test_login_and_refresh_rotation(store):
     user = store.authenticate("olya@sip-story.local", "Reader12345")
     token = store.open_session(user)
     _, new_token = store.rotate_refresh(token)
-    assert code_of(store.rotate_refresh, token) == (409, "REFRESH_TOKEN_REUSED")
+    assert code_of(store.rotate_refresh, token) == (401, "REFRESH_TOKEN_REUSED")
     # після виявлення повтору вся сесія відкликана
     assert code_of(store.rotate_refresh, new_token) == (401, "TOKEN_EXPIRED")
 

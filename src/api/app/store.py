@@ -320,7 +320,7 @@ class Store:
                 for s in self.refresh_sessions.values():
                     if s["family"] == family:
                         s["expires"] = 0
-                raise AppError(409, "REFRESH_TOKEN_REUSED", "Токен уже використано",
+                raise AppError(401, "REFRESH_TOKEN_REUSED", "Токен уже використано",
                                "Сесію відкликано з міркувань безпеки. Увійдіть знову.")
             session["used"] = True
             user = self.get_user(session["user_id"])
