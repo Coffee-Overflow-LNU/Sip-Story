@@ -38,7 +38,7 @@ Sip-Story — застосунок для людей, які люблять чи
 | Rate limiting | Token bucket: 100 запитів/хв, 5 спроб входу/хв з IP, 10 пошуків за сюжетом/хв; 429 з `Retry-After` | Спільні відра в Redis для всіх реплік |
 | Акаунти | Реєстрація, вхід, JWT на 15 хв, refresh-токен у HttpOnly cookie з ротацією й виявленням повторного використання, ролі читача, партнера й адміна | Вхід через Google, argon2id, ключі RS256 у KMS |
 | Кавова пара | Підбір кави за жанром і настроєм книжки, альтернативи, редагування правил адміном | — |
-| Кав'ярні | Мапа Львова, фільтр «є ця кава» і «відчинено зараз» (з урахуванням роботи після півночі), картка з меню й годинами, партнер редагує лише свій заклад | Проєкція `cafe_by_coffee` через події ([сценарій 10.6](docs/06-concurrency/README.md)) |
+| Кав'ярні | Мапа Львова, фільтр «є ця кава» і «відчинено зараз» (з урахуванням роботи після півночі), картка з меню й годинами, партнер редагує лише свій заклад | Проєкція `cafe_by_coffee` через події ([docs/06-concurrency](docs/06-concurrency/README.md), сценарій 6) |
 | Пошук за сюжетом | TF-IDF за ключовими словами з позначкою `degraded: true` — той самий шлях, що в цільовій системі є фолбеком | Семантичний пошук на ембедингах і pgvector |
 | Файли й читання | Завантаження EPUB до 50 МБ з ідемпотентністю, приватність файлів (чужий файл → 404), збереження позиції читання | Вбудована читалка epub.js, зберігання в MinIO |
 | Воркер | `check_epub`: перевірка структури EPUB, захист від zip-бомб, шляхів `../` і XXE, метадані книжки; CLI і 13 тестів | Читання подій із RabbitMQ (Competing Consumers) |
@@ -145,12 +145,12 @@ python src/worker/epub_check.py book.epub
 | Архітектура | [`docs/04-architecture`](docs/04-architecture/README.md) | Мікросервіси + SPA, діаграми як код (Mermaid, diagrams), UML: варіанти використання, ER, стани |
 | Обробка помилок | [`docs/05-error-handling`](docs/05-error-handling/README.md) | Формат RFC 7807, політика статус-кодів, 19 API з помилками, [OpenAPI](docs/05-error-handling/openapi.yaml) |
 | Concurrency | [`docs/06-concurrency`](docs/06-concurrency/README.md) | 6 сценаріїв: OCC, Idempotency Key + Outbox + Competing Consumers, Cache-Aside + Distributed Lock, Rate Limiter + Circuit Breaker + Bulkhead, Saga, Pub/Sub + CQRS |
-| Модель даних | [`docs/07-data-model`](docs/07-data-model/README.md) | ER-діаграма, 13 сутностей, data retention policy, consistency, consensus, batching, streaming |
-| Resiliency | [`docs/08-resiliency`](docs/08-resiliency/README.md) | CID з 6 взаємодіями, RMA workbook на 18 відмов |
-| Security | [`docs/09-security`](docs/09-security/README.md) | STRIDE для 3 флоу, 16 загроз, mitigation plan на 14 пунктів |
-| Deployment | [`docs/10-deployment`](docs/10-deployment/README.md) | Інфраструктура в AWS, діаграма як код ([diagram.py](docs/10-deployment/diagram.py)), 18 ресурсів |
-| Analytics | [`docs/11-analytics`](docs/11-analytics/README.md) | 15 функціональних метрик, 3 воронки |
-| Monitoring & alerting | [`docs/12-monitoring`](docs/12-monitoring/README.md) | 15 операційних метрик, 13 алертів, runbook |
+| Модель даних | [`docs/07-data-model`](docs/07-data-model/README.md) | Фізичні схеми кожного сервісу і логічні посилання між ними, 20 сутностей, data retention policy (зокрема S3 versioning, черги, аналітика), consistency, consensus, batching, streaming |
+| Resiliency | [`docs/08-resiliency`](docs/08-resiliency/README.md) | CID з 24 взаємодіями, RMA workbook на 49 відмов з TTD/TTR і посиланнями на алерти, RTO/RPO сховищ |
+| Security | [`docs/09-security`](docs/09-security/README.md) | STRIDE для 5 флоу з DFD, 38 загроз з обчисленим ризиком, mitigation plan на 26 заходів зі статусом, терміном і залишковим ризиком |
+| Deployment | [`docs/10-deployment`](docs/10-deployment/README.md) | Інфраструктура в AWS у двох AZ ([PNG](docs/10-deployment/sip-story_aws.png), [diagram.py](docs/10-deployment/diagram.py)), 21 ресурс, ємність EKS, security groups, оцінка вартості |
+| Analytics | [`docs/11-analytics`](docs/11-analytics/README.md) | 15 функціональних метрик (North Star, guardrail, діагностичні) з цілями, 3 воронки, джерела подій і згода |
+| Monitoring & alerting | [`docs/12-monitoring`](docs/12-monitoring/README.md) | 21 операційна метрика, 26 алертів з мін./макс. межами, політика ескалації, runbook |
 
 ## Авторське право на книжки
 

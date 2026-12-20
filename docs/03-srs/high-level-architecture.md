@@ -105,6 +105,7 @@ with Diagram("Sip-Story", show=False, direction="LR"):
 
 ## 4.5 Розгортання
 
-- Кожен сервіс — окремий Docker-образ, `/health` і `/ready` ендпоїнти, мінімум 2 репліки для Gateway, Catalog, Library.
-- Конфігурація через змінні середовища, секрети — у Kubernetes Secrets.
+- Кожен сервіс — окремий Docker-образ, `/health` і `/ready` ендпоїнти, мінімум 2 репліки в різних зонах доступності.
+- Конфігурація через змінні середовища, секрети — з AWS Secrets Manager (у Kubernetes їх підтягує External Secrets Operator).
+- Деталі розгортання в AWS — у [docs/10-deployment](../10-deployment/README.md).
 - Спостережуваність: структуровані логи (JSON) з `traceId`, метрики Prometheus, трасування OpenTelemetry.
